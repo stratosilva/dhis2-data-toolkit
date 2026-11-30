@@ -29,7 +29,7 @@ import time
 from datetime import date
 from pathlib import Path
 
-ADEX_DIR = Path(r'C:\Users\User\Documents\HTN & DM ADEx')
+ADEX_DIR = Path(__file__).resolve().parent.parent / 'dhis2-adex-pi-to-de'
 sys.path.insert(0, str(ADEX_DIR))
 
 import replace_adex  # noqa: E402
