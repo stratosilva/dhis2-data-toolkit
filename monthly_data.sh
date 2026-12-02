@@ -45,16 +45,34 @@ LOCK_FILE="${LOCK_FILE:-/tmp/htn-monthly-data.lock}"
 
 # How much to add per instance each month, as "new_patients:topup_visits".
 #
-# Nigeria is sized from the live programme it is meant to resemble: that chart
+# Demo is sized from the live programme it is meant to resemble: that chart
 # runs 2,700 to 4,700 new registrations a month and climbing, so 3,500 sits in
-# the middle of it. Demo matches, being the same size. Egypt is a tenth of the
-# cohort and gets a tenth of the intake.
+# the middle of it. Egypt is a tenth of the cohort and gets a tenth of the
+# intake.
 #
-# The top-up figure is the one that moves "patients under care", since that
-# counts patients seen recently rather than patients registered. It is set to
-# roughly a third of each cohort per month, which keeps a 28-day appointment
-# cycle turning over. Raise it to raise that line.
-VOLUMES_nigeria="${VOLUMES_nigeria:-3500:4000}"
+# Nigeria is no longer one of them. Sandbox 1 was loaded to about 65,000
+# patients on 1 December 2026, on a curve rising to 6,250 registrations in
+# November, so leaving this at 3,500 would have halved the registrations line
+# in December - a step down that reads as a broken feed rather than as a
+# programme. 6,250 carries on from where the curve left off.
+#
+# The top-up figure is what holds "patients under care" up, and how big it
+# needs to be is set by that indicator, not by an appointment cycle:
+#
+#   A{jCRIT4GMMOS}=='YES' && A{fI1P3Mg1zOZ} == 'ACTIVE' &&
+#   d2:monthsBetween(PS_EVENTDATE:anb2cjLx3WM, V{analytics_period_end}) < 12
+#
+# A patient counts while their last visit is under twelve months old, so the
+# cohort has to turn over once a year rather than once a month: cohort / 12 is
+# the floor, about 5,400 for Nigeria's 65,000. 6,000 clears that with room for
+# the cohort to grow.
+#
+# What used to be written here - that the indicator counts patients seen
+# recently, so the top-up should be a third of the cohort - was wrong on both
+# counts. A third would be 21,600 a month now, four times what the indicator
+# asks for and hours of writing to no purpose. Demo and Egypt are left alone:
+# 4,000 and 400 are already well clear of their own cohort / 12.
+VOLUMES_nigeria="${VOLUMES_nigeria:-6250:6000}"
 VOLUMES_demo="${VOLUMES_demo:-3500:4000}"
 VOLUMES_egypt="${VOLUMES_egypt:-350:400}"
 
